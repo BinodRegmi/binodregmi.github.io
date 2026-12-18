@@ -14,8 +14,7 @@ function setTheme(theme) {
 }
 
 const savedTheme = localStorage.getItem('portfolio-theme');
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-setTheme(savedTheme || systemTheme);
+setTheme(savedTheme || 'light');
 
 themeToggle?.addEventListener('click', () => {
   const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
