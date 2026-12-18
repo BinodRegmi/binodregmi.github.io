@@ -25,12 +25,12 @@ em { color: var(--accent); font-style: normal; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; font-family: var(--heading); font-size: .9rem; font-weight: 700; }
 .brand-mark { display: block; width: 33px; height: 33px; border-radius: 50%; object-fit: cover; }
 .nav-actions { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
-.theme-control { display: flex; flex-direction: column; align-items: center; }
+.theme-control { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
 .theme-label { color: var(--muted); font-size: .58rem; font-weight: 700; line-height: 1; text-transform: uppercase; }
 .icon-button { width: 42px; height: 42px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 1.3rem; }
 .icon-button:hover { color: var(--accent); }
 .theme-toggle { display: flex; width: 42px; height: 24px; align-items: center; padding: 3px; border-radius: 999px; background: var(--line); transition: background var(--transition); }
-.theme-toggle[aria-pressed="true"] { background: var(--accent); }
+.theme-toggle[aria-pressed="true"] { background: #27834b; }
 .theme-toggle span { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px #17181740; transition: transform var(--transition); }
 .theme-toggle[aria-pressed="true"] span { transform: translateX(18px); }
 .menu-toggle { display: block; font-size: 1.15rem; }
