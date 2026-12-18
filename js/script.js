@@ -73,23 +73,19 @@ const heroTitleText = 'Building a better future through engineering.';
 
 if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const finalMarkup = heroTitle.innerHTML;
-  const scrambleCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  let frame = 0;
   heroTitle.setAttribute('aria-label', heroTitleText);
+  heroTitle.textContent = '';
 
-  const scrambleFrame = window.setInterval(() => {
-    const revealed = Math.floor(frame / 2);
-    heroTitle.textContent = Array.from(heroTitleText).map((character, index) => {
-      if (character === ' ' || index < revealed) return character;
-      return scrambleCharacters[Math.floor(Math.random() * scrambleCharacters.length)];
-    }).join('');
+  let characterIndex = 0;
+  const typewriter = window.setInterval(() => {
+    characterIndex += 1;
+    heroTitle.textContent = heroTitleText.slice(0, characterIndex);
 
-    frame += 1;
-    if (revealed >= heroTitleText.length) {
-      window.clearInterval(scrambleFrame);
+    if (characterIndex >= heroTitleText.length) {
+      window.clearInterval(typewriter);
       heroTitle.innerHTML = finalMarkup;
     }
-  }, 45);
+  }, 65);
 }
 
 const contactForm = document.querySelector('#contact-form');
