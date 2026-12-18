@@ -1,4 +1,5 @@
 const root = document.documentElement;
+root.classList.add('js');
 const themeToggle = document.querySelector('.theme-toggle');
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
@@ -38,6 +39,69 @@ menuToggle?.addEventListener('click', () => {
 
 navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
+const scrollTextItems = Array.from(document.querySelectorAll('.scroll-linked-text'));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function wrapTextNodes(element) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    if (walker.currentNode.textContent.trim()) textNodes.push(walker.currentNode);
+  }
+
+  textNodes.forEach((textNode) => {
+    const words = textNode.textContent.trim().split(/\s+/);
+    const fragment = document.createDocumentFragment();
+    words.forEach((word, index) => {
+      const span = document.createElement('span');
+      span.className = 'scroll-word';
+      span.textContent = word;
+      fragment.appendChild(span);
+      if (index < words.length - 1) fragment.appendChild(document.createTextNode(' '));
+    });
+    textNode.replaceWith(fragment);
+  });
+}
+
+scrollTextItems.forEach((item) => wrapTextNodes(item));
+
+let scrollTextFrame = 0;
+function updateScrollText() {
+  scrollTextFrame = 0;
+  if (reduceMotion.matches) {
+    scrollTextItems.forEach((item) => item.querySelectorAll('.scroll-word').forEach((word) => {
+      word.style.opacity = '';
+      word.classList.add('is-visible-word');
+    }));
+    return;
+  }
+
+  const viewportHeight = window.innerHeight;
+  const start = viewportHeight * 0.82;
+  const end = viewportHeight * 0.22;
+
+  const scrollTextRects = scrollTextItems.map((item) => ({
+    item,
+    rect: item.getBoundingClientRect()
+  }));
+
+  scrollTextRects.forEach(({ item, rect }) => {
+    const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+    const words = Array.from(item.querySelectorAll('.scroll-word'));
+    words.forEach((word, index) => {
+      const wordProgress = words.length === 1 ? 1 : index / (words.length - 1);
+      const revealStart = wordProgress * 0.72;
+      const opacity = Math.max(0.14, Math.min(1, (progress - revealStart) / 0.18));
+      word.style.opacity = opacity.toFixed(2);
+    });
+  });
+}
+
+function requestScrollTextUpdate() {
+  if (scrollTextFrame) return;
+  scrollTextFrame = window.requestAnimationFrame(updateScrollText);
+}
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     const target = document.querySelector(link.getAttribute('href'));
@@ -63,7 +127,11 @@ if ('IntersectionObserver' in window) {
 
 window.addEventListener('scroll', () => {
   backToTop?.classList.toggle('is-visible', window.scrollY > 500);
+  requestScrollTextUpdate();
 }, { passive: true });
+window.addEventListener('resize', requestScrollTextUpdate, { passive: true });
+reduceMotion.addEventListener?.('change', requestScrollTextUpdate);
+requestScrollTextUpdate();
 backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 document.querySelector('#current-year').textContent = new Date().getFullYear();
