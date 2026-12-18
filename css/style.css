@@ -105,18 +105,18 @@ a[href*="linkedin.com"], a[href*="linkedin.com"]:hover { color: #0a66c2; }
 .file-link { border-bottom: 2px solid var(--accent); }
 .file-link:hover { color: var(--accent); }
 /* === Contact === */
-.contact-section { padding-block: clamp(3rem, 7vw, 6rem); background: var(--ink); color: var(--bg); }
+.contact-section { padding-block: clamp(3rem, 7vw, 6rem); background: var(--surface); color: var(--ink); border-top: 1px solid var(--line); }
 .contact-section .eyebrow { color: var(--accent); }
 .contact-section h2 { margin-bottom: 1.5rem; }
 .contact-copy { max-width: 390px; color: var(--muted); text-align: justify; }
 .direct-links { align-items: baseline; margin-top: 1.5rem; }
-.direct-links a { border-color: #ffffff44; }
+.direct-links a { border-color: var(--line); }
 .contact-grid { display: grid; gap: 2.5rem; }
 .contact-form { max-width: 560px; }
 .form-field { margin-bottom: 1rem; }
 .form-field label { display: block; margin-bottom: .45rem; font-size: .8rem; font-weight: 700; }
-.form-field input, .form-field textarea { width: 100%; border: 1px solid var(--accent); border-radius: var(--radius); padding: .8rem; background: rgba(255, 255, 255, 0.04); color: var(--bg); resize: vertical; box-shadow: 0 0 0 1px rgba(211, 84, 59, 0.18); transition: border-color var(--transition), background var(--transition), box-shadow var(--transition); }
-.form-field input:focus, .form-field textarea:focus { border-color: var(--accent-dark); background: rgba(255, 255, 255, 0.06); outline: 0; box-shadow: 0 0 0 2px rgba(211, 84, 59, 0.25); }
+.form-field input, .form-field textarea { width: 100%; border: 1px solid var(--accent); border-radius: var(--radius); padding: .8rem; background: var(--bg); color: var(--ink); resize: vertical; box-shadow: 0 0 0 1px rgba(211, 84, 59, 0.18); transition: border-color var(--transition), background var(--transition), box-shadow var(--transition); }
+.form-field input:focus, .form-field textarea:focus { border-color: var(--accent-dark); background: var(--bg); outline: 0; box-shadow: 0 0 0 2px rgba(211, 84, 59, 0.25); }
 .form-field.has-error input, .form-field.has-error textarea { border-color: #ff9a7e; }
 .error-message { display: block; min-height: 1.25rem; color: #ff9a7e; font-size: .75rem; }
 .form-status { min-height: 1.5rem; margin: 1rem 0 0; color: #9ed5a9; font-size: .85rem; }
