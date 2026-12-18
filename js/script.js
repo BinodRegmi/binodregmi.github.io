@@ -10,7 +10,6 @@ function setTheme(theme) {
     const isDark = theme === 'dark';
     themeToggle.setAttribute('aria-pressed', String(isDark));
     themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    themeToggle.querySelector('span').textContent = isDark ? '☀' : '◐';
   }
 }
 

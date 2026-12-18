@@ -29,6 +29,10 @@ em { color: var(--accent); font-style: normal; }
 .theme-label { color: var(--muted); font-size: .58rem; font-weight: 700; line-height: 1; text-transform: uppercase; }
 .icon-button { width: 42px; height: 42px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 1.3rem; }
 .icon-button:hover { color: var(--accent); }
+.theme-toggle { display: flex; width: 42px; height: 24px; align-items: center; padding: 3px; border-radius: 999px; background: var(--line); transition: background var(--transition); }
+.theme-toggle[aria-pressed="true"] { background: var(--accent); }
+.theme-toggle span { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px #17181740; transition: transform var(--transition); }
+.theme-toggle[aria-pressed="true"] span { transform: translateX(18px); }
 .menu-toggle { display: block; font-size: 1.15rem; }
 .nav-links { position: absolute; top: 76px; right: 1.25rem; left: 1.25rem; display: none; margin: 0; padding: 1rem; border: 1px solid var(--line); background: var(--surface); list-style: none; box-shadow: 0 16px 40px #17181714; }
 .nav-links.is-open { display: grid; gap: .2rem; }
