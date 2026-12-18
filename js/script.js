@@ -18,8 +18,26 @@ setTheme(savedTheme || 'light');
 
 themeToggle?.addEventListener('click', () => {
   const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  setTheme(nextTheme);
-  localStorage.setItem('portfolio-theme', nextTheme);
+  const updateTheme = () => {
+    setTheme(nextTheme);
+    localStorage.setItem('portfolio-theme', nextTheme);
+  };
+
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    updateTheme();
+    return;
+  }
+
+  const toggleBounds = themeToggle.getBoundingClientRect();
+  root.style.setProperty('--theme-wipe-x', `${toggleBounds.left + toggleBounds.width / 2}px`);
+  root.style.setProperty('--theme-wipe-y', `${toggleBounds.top + toggleBounds.height / 2}px`);
+
+  const transition = document.startViewTransition(updateTheme);
+  const clearWipeOrigin = () => {
+    root.style.removeProperty('--theme-wipe-x');
+    root.style.removeProperty('--theme-wipe-y');
+  };
+  transition.finished.then(clearWipeOrigin, clearWipeOrigin);
 });
 
 function closeMenu() {
