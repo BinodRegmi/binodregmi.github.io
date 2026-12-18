@@ -12,8 +12,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .shell { width: min(100% - 2.5rem, 1160px); margin-inline: auto; }
 .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 20; padding: .65rem 1rem; background: var(--ink); color: var(--bg); transform: translateY(-200%); }
 .skip-link:focus { transform: translateY(0); }
-.eyebrow { margin: 0 0 1.3rem; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.about-title-block > .eyebrow, .projects-section .section-heading > .eyebrow, .contact-section .eyebrow { font-size: .85rem; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: var(--heading); line-height: 1.05; letter-spacing: 0; }
 h1 { max-width: 760px; margin-bottom: 1.5rem; font-size: clamp(3.4rem, 11vw, 7.8rem); letter-spacing: -.06em; }
@@ -39,7 +37,7 @@ em { color: var(--accent); font-style: normal; }
 .nav-links.is-open { display: grid; gap: .2rem; }
 .nav-links a { display: block; padding: .75rem 1rem; font-family: var(--heading); font-size: .9rem; font-weight: 600; }
 .nav-links a:hover { color: var(--accent); }
-.nav-contact { color: var(--accent); }
+.nav-contact { color: var(--ink); }
 /* === Hero === */
 .hero { position: relative; display: grid; min-height: auto; align-items: start; padding-block: 2.5rem 2.5rem; }
 .hero-copy, .hero-details { z-index: 1; margin-bottom: 0; }
@@ -107,7 +105,6 @@ a[href*="linkedin.com"], a[href*="linkedin.com"]:hover { color: #0a66c2; }
 .file-link:hover { color: var(--accent); }
 /* === Contact === */
 .contact-section { padding-block: clamp(3rem, 7vw, 6rem); background: var(--surface); color: var(--ink); border-top: 1px solid var(--line); }
-.contact-section .eyebrow { color: var(--accent); }
 .contact-section h2 { margin-bottom: 1.5rem; }
 .contact-copy { max-width: 390px; color: var(--muted); text-align: justify; }
 .direct-links { align-items: baseline; margin-top: 1.5rem; }
